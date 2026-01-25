@@ -120,7 +120,6 @@ const App = () => {
             style={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
             }}
           >
             <h3>Processed Image:</h3>
