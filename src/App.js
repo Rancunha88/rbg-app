@@ -35,7 +35,7 @@ const App = () => {
       formData.append("file", selectedImage);
       console.log("Sending image for processing:", selectedImage);
       const response = await axios.post(
-        "http://13.50.243.35:8000/remove-bg",
+        "https://alix-unforthright-chuck.ngrok-free.dev/remove-bg",
         formData,
         {
           headers: {
@@ -78,6 +78,7 @@ const App = () => {
       }}
     >
       <h1>REMBG Background Remover</h1>
+      <input type='file' accept='image/*' onChange={handleImageUpload} />
       <div
         className='mobile-row'
         style={{
@@ -93,7 +94,6 @@ const App = () => {
             alignItems: "center",
           }}
         >
-          <input type='file' accept='image/*' onChange={handleImageUpload} />
           {previewUrl && (
             <div>
               <h3>Uploaded Image:</h3>
@@ -121,23 +121,30 @@ const App = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              // marginTop: "2rem",
             }}
           >
             <h3>Processed Image:</h3>
-            <img
-              className='mobile-image'
-              src={processedImage}
-              alt='Processed'
-              style={{ maxWidth: "300px", margin: "1rem 0" }}
-            />
-            <button
-              className='mobile-button'
-              style={{ marginBlock: "1rem" }}
-              onClick={handleDownload}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
             >
-              Download Result
-            </button>
+              <img
+                className='mobile-image'
+                src={processedImage}
+                alt='Processed'
+                style={{ maxWidth: "300px", margin: "1rem 0" }}
+              />
+              <button
+                className='mobile-button'
+                style={{ marginBlock: "1rem" }}
+                onClick={handleDownload}
+              >
+                Download Result
+              </button>
+            </div>
           </div>
         )}
       </div>
