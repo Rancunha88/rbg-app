@@ -35,7 +35,7 @@ const App = () => {
       formData.append("file", selectedImage);
       console.log("Sending image for processing:", selectedImage);
       const response = await axios.post(
-        "http://13.50.243.35:8000/remove-bg",
+        "https://abc123.ngrok.io/remove-bg",
         formData,
         {
           headers: {
