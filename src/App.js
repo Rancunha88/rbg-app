@@ -1,5 +1,8 @@
 import axios from "axios";
 import React, { useState, useEffect } from "react";
+import { Button } from './components/ui/button';
+import { Field, FieldDescription, FieldLabel } from "./components/ui/field"
+import { Input } from "./components/ui/input"
 
 const App = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -67,111 +70,55 @@ const App = () => {
   };
 
   return (
-    <div
-      className='mobile-container'
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "2rem",
-        fontFamily: "Arial",
-      }}
-    >
-      <h1>REMBG Background Remover</h1>
-      <input type='file' accept='image/*' onChange={handleImageUpload} />
-      <div
-        className='mobile-row'
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "1rem",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
-          {previewUrl && (
-            <div>
-              <h3>Uploaded Image:</h3>
-              <img
-                className='mobile-image'
-                src={previewUrl}
-                alt='Uploaded'
-                style={{ maxWidth: "300px", margin: "1rem 0" }}
-              />
-            </div>
-          )}
-          <button
-            className='mobile-button'
-            style={{ marginBlock: "1rem" }}
-            onClick={handleProcessImage}
-            disabled={!selectedImage || loading}
-          >
-            {loading ? "Processing..." : "Remove Background"}
-          </button>
-        </div>
-        {processedImage && (
-          <div
-            className='mobile-column'
-            style={{
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <h3>Processed Image:</h3>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-              }}
-            >
-              <img
-                className='mobile-image'
-                src={processedImage}
-                alt='Processed'
-                style={{ maxWidth: "300px", margin: "1rem 0" }}
-              />
-              <button
-                className='mobile-button'
-                style={{ marginBlock: "1rem" }}
-                onClick={handleDownload}
-              >
-                Download Result
-              </button>
-            </div>
+  <div className="flex flex-col items-center p-8 font-sans max-sm:p-4 gap-6">
+    <h1 className="text-4xl font-bold tracking-tight">REMBG Background Remover</h1>
+
+    <Field className="w-64">
+      <FieldLabel>Select an Image</FieldLabel>
+      <Input type="file" accept="image/*" onChange={handleImageUpload} className="w-64" />
+    </Field>
+    
+    <div className="flex items-center gap-4 max-sm:flex-col">
+      <div className="flex flex-col items-center">
+        {previewUrl && (
+          <div>
+            <h3>Uploaded Image:</h3>
+            <img
+              className="max-w-72 my-4 max-sm:max-w-full max-sm:my-2"
+              src={previewUrl}
+              alt="Uploaded"
+            />
           </div>
         )}
+        <Button
+          className="px-4 py-2 text-sm my-4 rounded-sm"
+          onClick={handleProcessImage}
+          disabled={!selectedImage || loading}
+        >
+          {loading ? "Processing..." : "Remove Background"}
+        </Button>
       </div>
-      {/* Mobile Styles */}
-      <style>
-        {`
-          @media (max-width: 600px) {
-            .mobile-container {
-              padding: 1rem;
-            }
-            .mobile-row {
-              flex-direction: column;
-              gap: 1rem;
-            }
-            .mobile-image {
-              max-width: 100%;
-              height: auto;
-              margin: 0.5rem 0;
-            }
-            .mobile-button {
-              padding: 0.5rem 1rem;
-              font-size: 0.9rem;
-            }
-          }
-        `}
-      </style>
+      {processedImage && (
+        <div className="flex flex-col">
+          <h3>Processed Image:</h3>
+          <div className="flex flex-col items-center">
+            <img
+              className="max-w-72 my-4 max-sm:max-w-full max-sm:my-2"
+              src={processedImage}
+              alt="Processed"
+            />
+            <Button
+              className="px-4 py-2 text-sm my-4 rounded-sm"
+              onClick={handleDownload}
+            >
+              Download Result
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
-  );
+  </div>
+);
 };
 
 export default App;
